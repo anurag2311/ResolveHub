@@ -1,0 +1,23 @@
+# Free, public portfolio demo. Sample data is intentionally resettable.
+services:
+  - type: web
+    name: resolvehub-anurag2311
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: cloud
+      - key: DEMO_ENABLED
+        value: "true"
+      - key: PUBLIC_DEMO
+        value: "true"
+      - key: MAIL_ENABLED
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xms64m -Xmx256m -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=48m -Xss512k -XX:+ExitOnOutOfMemoryError"
